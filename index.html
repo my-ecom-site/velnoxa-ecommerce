@@ -10,51 +10,64 @@
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<style>
-      #forced-toast {
-        visibility: hidden;
-        min-width: 250px;
-        background-color: #1f2937;
-        color: #fff;
-        text-align: center;
-        border-radius: 6px;
-        padding: 14px 20px;
-        position: fixed;
-        z-index: 99999;
-        left: 50%;
-        bottom: 30px;
-        transform: translateX(-50%);
-        font-size: 15px;
-        font-weight: 500;
-        box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
-      }
-      #forced-toast.show {
-        visibility: visible;
-        animation: forced-fadein 0.4s, forced-fadeout 0.4s 2.5s;
-      }
-      @keyframes forced-fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
-      @keyframes forced-fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    
+    <style>
+        #forced-toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 14px 20px;
+            position: fixed;
+            z-index: 99999;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+        }
+        #forced-toast.show {
+            visibility: visible;
+            animation: forced-fadein 0.4s, forced-fadeout 0.4s 2.5s;
+        }
+        @keyframes forced-fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes forced-fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+        
+        /* Smooth cursor style for product cards */
+        .product-card {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1) !important;
+        }
     </style>
+</head>
+<body>
 
     <div id="forced-toast">🛒 Item added to Cart!</div>
 
     <script>
-        // Yeh browser ke default alert ko hi ban kar dega!
-        window.alert = function(message) {
+        // Custom global alert replacement for smooth toast notification
+        window.showToast = function(message) {
             const toast = document.getElementById("forced-toast");
             toast.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #4ade80; font-size: 18px; margin-right: 8px;"></i> ' + message;
             toast.className = "show";
-            setTimeout(function() { toast.className = toast.className.replace("show", ""); }, 2900);
+            setTimeout(function() { toast.className = toast.className.replace("show", ""); }, 2500);
         };
+        // Mapping standard alert calls to the toast notification
+        window.alert = function(msg) { window.showToast(msg); };
     </script>
-<body>
 
     <div class="top-bar">
         🚚 Free Delivery on Orders Above ₹499 | Welcome to Velnoxa
     </div>
 
-<div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"></div>
 
     <section class="slider-section">
         <div class="slider-container" id="main-slider">
@@ -64,10 +77,10 @@
                     <span class="slide-badge">⚡ Limited Time Offer</span>
                     <h1>Mega Electronics Sale</h1>
                     <p>Get up to 40% OFF on latest Wireless Headphones & Gadgets.</p>
-                    <button class="slide-btn" onclick="window.location.href='#product-container'">Shop Gadgets</button>
+                    <button class="slide-btn" onclick="document.getElementById('trending-section').scrollIntoView({behavior: 'smooth'})">Shop Gadgets</button>
                 </div>
                 <div class="slide-image">
-                    <img src="images/headphones.png" alt="Electronics Sale">
+                    <img src="./images/headphones.png" alt="Electronics Sale" onerror="this.src='./images/logo.png'">
                 </div>
             </div>
 
@@ -76,10 +89,10 @@
                     <span class="slide-badge" style="background: #2563eb; color: white;">🔥 Trending Fashion</span>
                     <h1 style="color: #1e40af;">Upgrade Your Style</h1>
                     <p style="color: #3b82f6;">Min. 50% OFF on Premium T-Shirts & Casual Wear.</p>
-                    <button class="slide-btn" style="background: #2563eb;" onclick="window.location.href='#trending-container'">Explore Style</button>
+                    <button class="slide-btn" style="background: #2563eb;" onclick="document.getElementById('trending-section').scrollIntoView({behavior: 'smooth'})">Explore Style</button>
                 </div>
                 <div class="slide-image">
-                    <img src="images/shirt.png" alt="Fashion Sale">
+                    <img src="./images/shirt.png" alt="Fashion Sale" onerror="this.src='./images/logo.png'">
                 </div>
             </div>
 
@@ -92,40 +105,33 @@
     </section>
 
     <section class="categories-section">
-<h2 class="section-title">Shop by Category</h2>
-<div class="category-container">
-    
-    <a href="?category=Mobiles" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-mobile-screen"></i></div>
-        <span>Mobiles</span>
-    </a>
-    
-    <a href="?category=Fashion" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-shirt"></i></div>
-        <span>Fashion</span>
-    </a>
-    
-    <a href="?category=Electronics" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-headphones"></i></div>
-        <span>Electronics</span>
-    </a>
-    
-    <a href="?category=Groceries" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-basket-shopping"></i></div>
-        <span>Groceries</span>
-    </a>
-    
-    <a href="?category=Footwear" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-shoe-prints"></i></div>
-        <span>Footwear</span>
-    </a>
-    
-    <a href="?category=Toys" class="category-box" style="text-decoration: none; color: inherit;">
-        <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-gamepad"></i></div>
-        <span>Toys</span>
-    </a>
-    
-</div>
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-container">
+            <a href="?category=Mobiles" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-mobile-screen"></i></div>
+                <span>Mobiles</span>
+            </a>
+            <a href="?category=Fashion" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-shirt"></i></div>
+                <span>Fashion</span>
+            </a>
+            <a href="?category=Electronics" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-headphones"></i></div>
+                <span>Electronics</span>
+            </a>
+            <a href="?category=Groceries" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-basket-shopping"></i></div>
+                <span>Groceries</span>
+            </a>
+            <a href="?category=Footwear" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-shoe-prints"></i></div>
+                <span>Footwear</span>
+            </a>
+            <a href="?category=Toys" class="category-box" style="text-decoration: none; color: inherit;">
+                <div class="cat-icon" style="color: #2563eb;"><i class="fa-solid fa-gamepad"></i></div>
+                <span>Toys</span>
+            </a>
+        </div>
     </section>
 
     <section class="why-us-section">
@@ -152,7 +158,9 @@
                 <p>Only premium quality products.</p>
             </div>
         </div>
-<section class="products-section">
+    </section>
+
+    <section class="products-section" id="trending-section">
         <h2 class="section-title">🔥 Trending Products</h2>
         <div class="product-container">
             </div>
@@ -187,59 +195,21 @@
         </div>
     </footer>
 
-    <div id="toast-box"></div>
-
     <script src="js/products.js"></script>
-<script>
-        // 1. Aapka Data
-        const productsData = [
-            { id: 1, name: "Men's T-Shirt", price: 799, image: "images/shirt.png", category: "Fashion" },
-            { id: 2, name: "Basmati Rice", price: 599, image: "images/rice.png", category: "Groceries" },
-            { id: 3, name: "Wireless Headphones", price: 1999, image: "images/headphones.png", category: "Electronics" },
-            { id: 4, name: "Smartphone", price: 14999, image: "images/mobile.png", category: "Mobiles" }
-        ];
-
-        // 2. Zabardasti Screen Par Chhapne Ka Logic
-        setTimeout(() => {
-            const container = document.querySelector(".product-container");
-            if (container) {
-                let allCardsHTML = ""; 
-                productsData.forEach(product => {
-                    allCardsHTML += `
-                        <div class="product-card" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; background: white; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-                            <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 150px; object-fit: contain; margin-bottom: 10px;" onerror="this.src='https://via.placeholder.com/150'">
-                            <h3 style="font-size: 16px; color: #1e293b; margin: 10px 0;">${product.name}</h3>
-                            <p style="font-size: 18px; font-weight: bold; color: #0f172a; margin-bottom: 15px;">₹${product.price}</p>
-                            
-                            <div style="display: flex; gap: 8px;">
-                                <button onclick="alert('Cart me chala gaya!')" style="flex: 1; padding: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 4px; font-weight: bold; cursor: pointer;">
-                                    <i class="fa-solid fa-cart-shopping"></i> Add
-                                </button>
-                                <button onclick="window.location.href='pages/cart.html'" style="flex: 1; padding: 10px; border: none; background: #fb641b; color: white; border-radius: 4px; font-weight: bold; cursor: pointer;">
-                                    <i class="fa-solid fa-bolt"></i> Buy Now
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = allCardsHTML;
-                
-                // CSS Grid set kar rahe hain zabardasti
-                container.style.display = "grid";
-                container.style.gridTemplateColumns = "repeat(auto-fit, minmax(200px, 1fr))";
-                container.style.gap = "20px";
-                
-            } else {
-                alert("🚨 Boss, index.html me <div class='product-container'> abhi bhi nahi mil raha hai! Ek baar spelling check kijiye.");
-            }
-        }, 500);
-    </script>
-</body>
-</html>
-   <script src="js/product.js"></script>
-<script src="js/script.js?v=2.0"></script>
-      <script src="js/wishlist.js"></script>
+    <script src="js/script.js?v=3.0"></script>
+    <script src="js/wishlist.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/navbar.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Processing clean dynamic rendering fallback from global product array datasets
+            if (typeof products !== 'undefined' && typeof window.renderProducts === 'function') {
+                window.renderProducts(products);
+            } else if (typeof productsData !== 'undefined' && typeof window.renderProducts === 'function') {
+                window.renderProducts(productsData);
+            }
+        });
+    </script>
 </body>
 </html>
