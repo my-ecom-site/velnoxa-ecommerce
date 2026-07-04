@@ -1,2 +1,2 @@
-# velnoxa-ecommerce
+# velnoxa
 my static e-commercewebsite
