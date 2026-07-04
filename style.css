@@ -1,0 +1,1060 @@
+/* =======================================================
+   📌 GLOBAL STYLES & RESET
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* Announcement Bar */
+.top-bar {
+    background-color: #0f172a;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Hero Banner */
+.hero-section {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hero-banner h1 {
+    font-size: 42px;
+    color: #1e40af;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.hero-banner p {
+    font-size: 18px;
+    color: #3b82f6;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.hero-buttons button {
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 6px;
+    transition: all 0.2s;
+}
+
+.shop-now {
+    background-color: #2563eb;
+    color: white;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.shop-now:hover { background-color: #1d4ed8; }
+
+.view-offers {
+    background-color: white;
+    color: #2563eb;
+    border: 2px solid #2563eb !important;
+}
+
+.section-title {
+    text-align: center;
+    margin: 40px auto 25px;
+    font-size: 26px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* =======================================================
+   🛍️ CATEGORIES SECTION (Strict No-Squeeze Mobile Scroll)
+   ======================================================= */
+.categories-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.category-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 5px;
+    scrollbar-width: none; /* Firefox */
+}
+.category-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.category-box {
+    flex: 0 0 100px; /* ❌ STRICT RULE: Mobile par size chhota nahi hoga */
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.category-box:hover { transform: translateY(-4px); }
+
+.cat-icon {
+    width: 75px;
+    height: 75px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.category-box span {
+    font-weight: 600;
+    color: #475569;
+    font-size: 14px;
+}
+
+/* =======================================================
+   🛡️ WHY CHOOSE US
+   ======================================================= */
+.why-us-section { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.why-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.why-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+.why-card .icon { font-size: 30px; margin-bottom: 10px; }
+.why-card h3 { font-size: 16px; margin-bottom: 5px; color: #0f172a; }
+.why-card p { font-size: 13px; color: #64748b; }
+
+/* =======================================================
+   🛒 PRODUCTS GRID (Perfect Laptop Balance)
+   ======================================================= */
+#product-container, #trending-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.discount {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    z-index: 2;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin: 10px 0 15px;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-weight: 600;
+    height: 44px;
+    overflow: hidden;
+}
+
+.rating { color: #f59e0b; font-size: 13px; margin-bottom: 6px; }
+.price { font-size: 19px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+
+.add-cart {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+.add-cart:hover { background: #1d4ed8; }
+
+/* =======================================================
+   📱 RESPONSIVE MEDIA QUERIES (Mobile UI Shield)
+   ======================================================= */
+@media (max-width: 992px) {
+    #product-container, #trending-container { grid-template-columns: repeat(3, 1fr); }
+    .why-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .hero-banner h1 { font-size: 28px; }
+    .hero-banner p { font-size: 15px; }
+
+    /* Mobile standard 2-column layout */
+    #product-container, #trending-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+        padding: 10px;
+    }
+
+    /* ❌ KOI CARD/ICON KHARAB NAHI HOGA - UNIFORM RATIO FOR MOBILE */
+    .product-card { padding: 12px; border-radius: 12px; }
+    .product-card img { height: 130px; margin-bottom: 10px; }
+    .product-card h3 { font-size: 14px; height: 38px; }
+    .price { font-size: 16px; }
+    .add-cart { padding: 10px; font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+    .why-container { grid-template-columns: repeat(1, 1fr); }
+}
+
+/* =======================================================
+   🔔 TOAST NOTIFICATION
+   ======================================================= */
+#toast-box {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+    z-index: 2000;
+    transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#toast-box.show { bottom: 30px; }
+
+/* =======================================================
+   ✉️ NEWSLETTER
+   ======================================================= */
+.newsletter { background: #e2e8f0; padding: 40px 20px; text-align: center; }
+.newsletter h3 { margin-bottom: 8px; }
+.newsletter p { color: #64748b; margin-bottom: 15px; font-size: 14px; }
+.subscribe-form { display: flex; justify-content: center; max-width: 400px; margin: 0 auto; }
+.subscribe-form input { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px 0 0 8px; outline: none; }
+.subscribe-form button { padding: 12px 20px; background: #2563eb; color: white; border: none; border-radius: 0 8px 8px 0; cursor: pointer; font-weight: bold; }
+
+/* =======================================================
+   🎪 PREMIUM SLIDING BANNER (CAROUSEL) STYLES
+   ======================================================= */
+.slider-section {
+    position: relative;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+.slider-container {
+    width: 100%;
+    height: 380px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 60px;
+    color: white;
+    transition: opacity 0.6s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Slide Left Content */
+.slide-content {
+    flex: 1;
+    max-width: 55%;
+    text-align: left;
+    animation: fadeInUp 0.8s ease;
+}
+
+.slide-badge {
+    background: #f97316;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slide-content h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.slide-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+.slide-btn {
+    padding: 14px 30px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #f97316;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+.slide-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.3);
+}
+
+/* Slide Right Image */
+.slide-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.slide-image img {
+    max-height: 280px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+    animation: scaleIn 0.8s ease;
+}
+
+/* Navigation Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.dot.active {
+    background: #2563eb;
+    width: 24px;
+    border-radius: 10px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* =======================================================
+   📱 BANNER RESPONSIVE FOR MOBILE (Strict No-Crash Rule)
+   ======================================================= */
+@media (max-width: 768px)
+{
+    .slider-container {
+        height: 250px; /* Mobile par banner height choti ki */
+        border-radius: 12px;
+    }
+    .slide {
+        padding: 20px;
+        flex-direction: column-reverse; /* Text niche aur image upar automatic set hogi */
+        justify-content: center;
+        text-align: center;
+    }
+    .slide-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .slide-badge {
+        font-size: 10px;
+        padding: 4px 10px;
+        margin-bottom: 8px;
+    }
+    .slide-content h1 {
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+   .slide-content p {
+    font-size: 12px;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Yeh bina kisi warning ke paragraph ko ek line me rok dega aur aage ... laga dega */
+}
+    .slide-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+    .slide-image {
+        height: 40%;
+        margin-bottom: 5px;
+    }
+    .slide-image img {
+        max-height: 90px; /* Image stable size me rahegi */
+    }
+}
+/* =======================================================
+   🔍 SEARCH SUGGESTIONS DROPDOWN (FLIPKART STYLE)
+   ======================================================= */
+.search-suggestions {
+    position: absolute;
+    top: 100%; /* Search bar ke theek niche */
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 2000; /* Sabse upar dikhane ke liye */
+    display: none; /* Shuru me chupa rahega */
+    border: 1px solid #e2e8f0;
+    margin-top: 5px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.2s;
+}
+
+.suggestion-item:hover {
+    background: #f8fafc; /* Hover karne par light grey */
+}
+
+.suggestion-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.suggestion-item span {
+    font-size: 15px;
+    font-weight: 600;
+}
+/* =======================================================
+   🛍️ FLIPKART STYLE PRODUCT DETAIL PAGE
+   ======================================================= */
+.fk-detail-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+/* Left Side: Image & Buttons */
+.fk-image-section {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: sticky;
+    top: 20px;
+    height: max-content;
+}
+
+.fk-image-box {
+    border: 1px solid #f1f5f9;
+    padding: 20px;
+    text-align: center;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fk-image-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.fk-action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.fk-btn-cart, .fk-btn-buy {
+    flex: 1;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+}
+
+.fk-btn-cart { background: #ff9f00; } /* Flipkart Yellow */
+.fk-btn-buy { background: #fb641b; }  /* Flipkart Orange */
+
+/* Right Side: Details & Offers */
+.fk-info-section {
+    flex: 1;
+    padding: 10px;
+}
+
+.fk-breadcrumbs {
+    font-size: 12px;
+    color: #878787;
+    margin-bottom: 10px;
+}
+
+.fk-title {
+    font-size: 20px;
+    color: #212121;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.fk-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.fk-badge {
+    background: #388e3c; /* Flipkart Green */
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.fk-rating-text {
+    font-size: 14px;
+    color: #878787;
+    font-weight: 600;
+}
+
+.fk-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.fk-price {
+    font-size: 30px;
+    font-weight: 600;
+    color: #212121;
+}
+
+.fk-mrp {
+    font-size: 16px;
+    color: #878787;
+    text-decoration: line-through;
+}
+
+.fk-discount {
+    font-size: 16px;
+    color: #388e3c;
+    font-weight: 600;
+}
+
+/* Offers & Highlights */
+.fk-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 25px 0 15px;
+    color: #212121;
+}
+
+.fk-offers p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #212121;
+    line-height: 1.5;
+}
+
+.fk-offers span {
+    color: #388e3c;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.fk-highlights ul {
+    list-style: none;
+    padding: 0;
+}
+
+.fk-highlights li {
+    font-size: 14px;
+    color: #212121;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.fk-highlights li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #878787;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .fk-detail-container { flex-direction: column; padding: 10px; }
+    .fk-image-section { position: relative; top: 0; }
+    .fk-action-buttons { position: fixed; bottom: 0; left: 0; width: 100%; z-index: 100; gap: 0; }
+    .fk-btn-cart, .fk-btn-buy { padding: 18px; border-radius: 0; }
+}
+/* =======================================================
+   ✨ PREMIUM FLOATING ICONS & ZOOM EFFECT
+   ======================================================= */
+.fk-image-box {
+    position: relative; /* Floating icons ke liye zaroori */
+    overflow: hidden;   /* Zoom hone par image box se bahar na jaye */
+}
+
+/* Photo par mouse le jane se Flipkart jaisa Zoom hoga */
+.fk-image-box img {
+    transition: transform 0.4s ease-in-out;
+    cursor: crosshair;
+}
+.fk-image-box:hover img {
+    transform: scale(1.15); 
+}
+
+/* Top Right Professional Icons */
+.fk-top-icons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10; /* Image ke upar dikhane ke liye */
+}
+
+.fk-icon-btn {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+    color: #64748b;
+}
+
+.fk-icon-btn:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+    color: #2563eb;
+}
+
+/* Professional Breadcrumbs (Category Path) */
+.fk-breadcrumbs {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.fk-breadcrumbs span {
+    color: #cbd5e1;
+    font-size: 10px; /* Modern Arrow */
+}
+
+/* Naye Professional Icons aur Quick Features Styling */
+.fk-quick-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.fk-quick-features p {
+    font-size: 14px;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.fk-quick-features p i {
+    color: #2563eb; /* Modern Blue Color for features */
+    font-size: 16px;
+}
+
+.fk-btn-cart i, .fk-btn-buy i {
+    margin-right: 8px;
+}
+
+.fk-icon-btn i {
+    transition: transform 0.2s;
+}
+
+.fk-icon-btn:hover i {
+    transform: scale(1.1);
+}
+/* =======================================================
+   💳 4. FLIPKART & AMAZON MIX STYLE CHECKOUT LAYOUT
+   ======================================================= */
+.chk-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.chk-main-section {
+    flex: 0 0 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chk-sidebar-section {
+    flex: 1;
+    position: sticky;
+    top: 20px;
+}
+
+/* Steps Styling */
+.chk-step-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.chk-step-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+}
+
+.chk-step-num {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.chk-step-header h2 {
+    font-size: 16px;
+    color: #878787;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Address Form Layout */
+.chk-address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.chk-form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.chk-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.chk-input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.chk-input-group label i {
+    color: #64748b;
+}
+
+.chk-input-group input {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.chk-input-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+/* Payment Section Radio Boxes */
+.chk-payment-modes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.chk-pay-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chk-pay-label:hover {
+    background: #f8fafc;
+}
+
+.chk-pay-label input[type="radio"] {
+    margin-top: 4px;
+    accent-color: #2563eb;
+    scale: 1.2;
+}
+
+.chk-pay-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chk-pay-title i { color: #2563eb; }
+
+.chk-pay-text p {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* Place Order Button */
+.chk-place-order-btn {
+    background: #fb641b; /* Flipkart Orange */
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 2px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.chk-place-order-btn:hover {
+    background: #e6530f;
+}
+
+/* Right Side Price Summary Card */
+.chk-price-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.chk-price-title {
+    font-size: 15px;
+    color: #878787;
+    font-weight: 600;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.chk-price-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #212121;
+    margin-bottom: 15px;
+}
+
+.chk-text-green { color: #388e3c; font-weight: 500; }
+
+.chk-total-amount-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    color: #212121;
+    border-top: 1px dashed #cbd5e1;
+    border-bottom: 1px dashed #cbd5e1;
+    padding: 16px 0;
+    margin: 20px 0;
+}
+
+.chk-savings-banner {
+    color: #388e3c;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f4fbf5;
+    padding: 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chk-security-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #878787;
+    font-weight: 500;
+}
+.chk-security-text i { color: #878787; margin-right: 4px;}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .chk-container { flex-direction: column; }
+    .chk-main-section { flex: 0 0 100%; width: 100%; }
+    .chk-sidebar-section { width: 100%; position: relative; top: 0; }
+    .chk-form-row { flex-direction: column; gap: 16px; }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Velnoxa</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+
+    <section class="fk-detail-container">
+        
+        <div class="fk-image-section">
+            <div class="fk-image-box">
+                <div class="fk-top-icons">
+                    <button class="fk-icon-btn wishlist-btn" id="detail-wishlist" title="Add to Wishlist">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="fk-icon-btn" id="share-btn" title="Share Product">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                </div>
+                
+                <img id="detail-img" src="../images/logo.png" alt="Product Image">
+            </div>
+            
+            <div class="fk-action-buttons">
+                <button class="add-to-cart-btn fk-btn-cart" id="add-to-cart">
+                    <i class="fa-solid fa-cart-shopping"></i> ADD TO CART
+                </button>
+                <button class="fk-btn-buy" id="buy-now-btn">
+                    <i class="fa-solid fa-bolt"></i> BUY NOW
+                </button>
+            </div>
+        </div>
+
+        <div class="fk-info-section">
+            <p class="fk-breadcrumbs">Home <span><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></span> Store <span><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></span> <b id="detail-category" style="color: #0f172a;">Category</b></p>
+            
+            <h1 id="detail-name" class="fk-title">Product Name Loading...</h1>
+            
+            <div class="fk-rating-row">
+                <span class="fk-badge">4.4 <i class="fa-solid fa-star" style="font-size: 11px;"></i></span>
+                <span class="fk-rating-text">8,453 Ratings & 842 Reviews</span>
+            </div>
+
+            <div class="fk-price-row">
+                <h2 id="detail-price" class="fk-price">₹0</h2>
+                <span class="fk-mrp">₹2,999</span>
+                <span class="fk-discount">Extra 20% off</span>
+            </div>
+
+            <div class="fk-quick-features">
+                <p><i class="fa-solid fa-volume-high"></i> Premium Sound Quality</p>
+                <p><i class="fa-solid fa-battery-three-quarters"></i> Up to 40 Hours Playtime</p>
+                <p><i class="fa-solid fa-truck-fast"></i> Free & Fast Delivery</p>
+            </div>
+
+            <div class="fk-offers">
+                <h3 class="fk-section-title">Available offers</h3>
+                <p><span><i class="fa-solid fa-tag"></i> Bank Offer</span> 5% Unlimited Cashback on Velnoxa Axis Bank Credit Card</p>
+                <p><span><i class="fa-solid fa-tag"></i> Special Price</span> Get extra 10% off (price inclusive of cashback/coupon)</p>
+            </div>
+
+            <div class="fk-highlights">
+                <h3 class="fk-section-title">Highlights</h3>
+                <ul>
+                    <li>100% Original & Premium Quality Products</li>
+                    <li>Cash on Delivery (COD) Available</li>
+                    <li>7 Days Easy Replacement Policy</li>
+                    <li>1 Year Manufacturer Warranty</li>
+                </ul>
+            </div>
+        </div>
+        
+    </section>
+
+
+    <div id="footer-placeholder"></div>
+
+
+    <script src="../js/products.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+</html>

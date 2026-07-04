@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - Velnoxa</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <div class="chk-container">
+        
+        <div class="chk-main-section">
+            
+            <div class="chk-step-box">
+                <div class="chk-step-header">
+                    <span class="chk-step-num">1</span>
+                    <h2>DELIVERY ADDRESS</h2>
+                </div>
+                <form id="checkout-form" class="chk-address-form">
+                    <div class="chk-form-row">
+                        <div class="chk-input-group">
+                            <label><i class="fa-solid fa-user"></i> Full Name</label>
+                            <input type="text" id="chk-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="chk-input-group">
+                            <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+                            <input type="tel" id="chk-phone" placeholder="10-digit mobile number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="chk-input-group">
+                        <label><i class="fa-solid fa-location-dot"></i> Address (House No, Building, Street)</label>
+                        <input type="text" id="chk-address" placeholder="Flat No. / Street Name" required>
+                    </div>
+
+                    <div class="chk-form-row">
+                        <div class="chk-input-group">
+                            <label><i class="fa-solid fa-city"></i> City / District</label>
+                            <input type="text" id="chk-city" placeholder="New Delhi" required>
+                        </div>
+                        <div class="chk-input-group">
+                            <label><i class="fa-solid fa-map-pin"></i> Pincode</label>
+                            <input type="text" id="chk-pincode" placeholder="110001" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="chk-step-box">
+                <div class="chk-step-header">
+                    <span class="chk-step-num">2</span>
+                    <h2>PAYMENT OPTIONS</h2>
+                </div>
+                
+                <div class="chk-payment-modes">
+                    <label class="chk-pay-label active">
+                        <input type="radio" name="payment-method" value="upi" checked>
+                        <span class="chk-pay-custom-radio"></span>
+                        <div class="chk-pay-text">
+                            <span class="chk-pay-title"><i class="fa-solid fa-money-bill-transfer"></i> UPI (Google Pay, PhonePe, Paytm)</span>
+                            <p>Pay instantly using your UPI App</p>
+                        </div>
+                    </label>
+
+                    <label class="chk-pay-label">
+                        <input type="radio" name="payment-method" value="card">
+                        <span class="chk-pay-custom-radio"></span>
+                        <div class="chk-pay-text">
+                            <span class="chk-pay-title"><i class="fa-solid fa-credit-card"></i> Credit / Debit / ATM Card</span>
+                            <p>All major Indian banks supported</p>
+                        </div>
+                    </label>
+
+                    <label class="chk-pay-label">
+                        <input type="radio" name="payment-method" value="cod">
+                        <span class="chk-pay-custom-radio"></span>
+                        <div class="chk-pay-text">
+                            <span class="chk-pay-title"><i class="fa-solid fa-hand-holding-dollar"></i> Cash on Delivery (COD)</span>
+                            <p>Pay in cash or digitally when product arrives</p>
+                        </div>
+                    </label>
+                </div>
+
+                <button type="button" id="place-order-btn" class="chk-place-order-btn">
+                    <i class="fa-solid fa-shield-halved"></i> CONFIRM & PLACE ORDER
+                </button>
+            </div>
+
+        </div>
+
+        <div class="chk-sidebar-section">
+            <div class="chk-price-card">
+                <h3 class="chk-price-title">PRICE DETAILS</h3>
+                
+                <div class="chk-price-row">
+                    <span id="chk-total-items-label">Price (0 items)</span>
+                    <span id="chk-total-mrp" style="text-decoration: line-through; color: #878787;">₹0</span>
+                </div>
+                
+                <div class="chk-price-row">
+                    <span>Discount</span>
+                    <span id="chk-discount" class="chk-text-green">- ₹0</span>
+                </div>
+                
+                <div class="chk-price-row">
+                    <span>Delivery Charges</span>
+                    <span id="chk-delivery" class="chk-text-green">FREE</span>
+                </div>
+
+                <div class="chk-total-amount-row">
+                    <span>Total Amount Payable</span>
+                    <span id="chk-final-payable">₹0</span>
+                </div>
+
+                <div class="chk-savings-banner">
+                    <i class="fa-solid fa-circle-check"></i> You will save <b id="chk-saved-amount">₹0</b> on this order!
+                </div>
+            </div>
+            
+            <div class="chk-security-text">
+                <p><i class="fa-solid fa-lock"></i> Safe and Secure Payments. Easy returns. 100% Authentic products.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/navbar.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>
